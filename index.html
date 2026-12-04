@@ -1372,6 +1372,52 @@ body{
   .btn:active,.game-card:active{transform:scale(.98);}
 }
 
+
+
+/* ============ BUILDER-REQUESTED POLISH ============ */
+[hidden]{display:none!important;}
+.cell .hint{
+  color:rgba(255,255,255,.82);
+  font-size:clamp(11px,3vw,15px);
+  font-weight:900;
+  letter-spacing:.15px;
+  text-shadow:0 2px 7px rgba(0,0,0,.78),0 0 14px rgba(139,124,255,.42);
+  background:rgba(7,6,15,.16);
+  border-radius:8px;
+}
+.title{font-size:clamp(40px,10.5vw,76px);}
+.page-title{font-size:clamp(26px,6.3vw,40px);}
+.game-title{font-size:clamp(16px,3.8vw,20px);}
+.subtitle{font-size:clamp(14px,3.6vw,18px);}
+.lesson-status-link{font-size:clamp(14px,3.6vw,17px);}
+.lesson-grid .btn{font-size:16px;min-height:58px;}
+.game-name{font-size:16px;}
+.game-icon{font-size:36px;}
+.progress-text{font-size:13px;}
+.mem-stats{font-size:12px;}
+.mem-stats b{font-size:14px;}
+.tile-label{font-size:clamp(12px,2.9vw,15px);}
+.match-item{font-size:clamp(14px,3.2vw,17px);}
+.learn-label{font-size:11px;}
+.learn-progress{font-size:13px;}
+.learn-navigation .btn{font-size:15px;}
+.blank-question{font-size:clamp(19px,4.2vw,26px);}
+.blank-option{font-size:15px;}
+.blank-feedback{font-size:14px;}
+.game-menu.single-column{grid-template-columns:minmax(0,1fr)!important;}
+.game-menu.single-column .game-card{
+  width:100%;min-height:76px;flex-direction:row;justify-content:flex-start;
+  text-align:left;padding:15px 20px;gap:15px;
+}
+.game-menu.single-column .game-icon{width:42px;flex:0 0 42px;text-align:center;}
+.game-menu.single-column .game-name{text-align:left;}
+@media(max-width:520px){
+  .lesson-grid .btn{font-size:16px;min-height:56px;padding:16px 14px;}
+  .game-menu.single-column .game-card{min-height:70px;padding:13px 15px;}
+  .game-name{font-size:15px;}
+  .blank-option{font-size:14px;}
+}
+
 </style>
 </head>
 <body>
@@ -1414,7 +1460,7 @@ body{
       <div class="game-icon">🔗</div>
       <div class="game-name">Match</div>
     </button>
-    <button class="game-card" id="btnBlankGame">
+    <button class="game-card" id="btnBlankGame" hidden>
       <div class="game-icon">✍️</div>
       <div class="game-name">Fill in the Blank</div>
     </button>
@@ -1832,21 +1878,24 @@ body{
   /* ============ LESSON GRID ============ */
   const lessonGrid = $('#lessonGrid');
   function computeLessonColumns(n){
-    if(n<=1) return 1;
-    if(n===2) return 2;
-    if(n===3) return 3;
-    if(n===4) return 2;
+    if(n<=4) return 1;
     if(n<=9) return 3;
     if(n<=12) return 4;
     return Math.ceil(Math.sqrt(n));
   }
   function applyLessonGridColumns(){
     let cols = computeLessonColumns(LESSON_COUNT);
-    // Keep lesson buttons readable on phones instead of squeezing three or
-    // more narrow columns into a small screen.
+    // Keep lesson buttons readable on phones instead of squeezing too many columns.
     if(window.innerWidth < 520) cols = Math.min(cols, 2);
     if(window.innerWidth < 340) cols = 1;
     lessonGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`;
+  }
+  const gameMenu = $('#screen-lesson .game-menu');
+  function applyGameMenuColumns(){
+    const visibleGames = Array.from(gameMenu.querySelectorAll('.game-card'))
+      .filter(button => !button.hidden && getComputedStyle(button).display !== 'none');
+    gameMenu.classList.toggle('single-column', visibleGames.length <= 4);
+    if(visibleGames.length > 4) gameMenu.style.removeProperty('grid-template-columns');
   }
   for(let i=1;i<=LESSON_COUNT;i++){
     const b = document.createElement('button');
@@ -1856,8 +1905,9 @@ body{
     lessonGrid.appendChild(b);
   }
   applyLessonGridColumns();
-  window.addEventListener('resize', applyLessonGridColumns);
-  window.addEventListener('orientationchange', () => setTimeout(() => { applyLessonGridColumns(); redrawMatchLines(); }, 120));
+  applyGameMenuColumns();
+  window.addEventListener('resize', () => { applyLessonGridColumns(); applyGameMenuColumns(); });
+  window.addEventListener('orientationchange', () => setTimeout(() => { applyLessonGridColumns(); applyGameMenuColumns(); redrawMatchLines(); }, 120));
 
   /* ============ LOADER ============ */
   function loadLessonScript(n){
@@ -1886,7 +1936,9 @@ body{
     state.blankRules = [];
     state.blankConfig = {};
     state.learnIndex = 0;
+    $('#btnBlankGame').hidden = true;
     $('#btnBlankGame').disabled = true;
+    applyGameMenuColumns();
     $('#lessonTitle').textContent = lessonLabel(n);
     const status = $('#lessonStatus');
     status.textContent = '0 words loaded';
@@ -1911,11 +1963,15 @@ body{
       $('#btnPuzzleGame').disabled = data.length < PUZZLE_SIZE;
       $('#btnMemoryGame').disabled = data.length < 1;
       $('#btnMatchGame').disabled = data.length < MATCH_PAIRS;
-      $('#btnBlankGame').disabled = !loaded.blankRules.length;
+      $('#btnBlankGame').hidden = loaded.blankRules.length === 0;
+      $('#btnBlankGame').disabled = loaded.blankRules.length === 0;
+      applyGameMenuColumns();
       $('#btnPuzzleGame').title = data.length < PUZZLE_SIZE ? 'This game needs at least ' + PUZZLE_SIZE + ' words' : '';
       $('#btnMatchGame').title = data.length < MATCH_PAIRS ? 'This game needs at least ' + MATCH_PAIRS + ' words' : '';
     }catch(err){
       state.data = null;
+      $('#btnBlankGame').hidden = true;
+      applyGameMenuColumns();
       status.textContent = '0 words loaded';
       status.disabled = true;
       status.title = err && err.message ? err.message : 'Could not load the local lessonN/code.js file';
