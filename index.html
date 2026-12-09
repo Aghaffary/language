@@ -1874,6 +1874,843 @@ body[data-theme="light"] :is(*, *::before, *::after){
   text-shadow:none !important;
 }
 
+
+/* Light theme readability and balanced color refinement */
+body[data-theme="light"]{
+  --bg:#e9edf5!important;
+  --text:#29364b!important;
+  --muted:#53647b!important;
+  --dim:#718097!important;
+  --accent:#687fb7!important;
+  --accent-soft:#91a4d1!important;
+  --success:#287d68!important;
+  --danger:#b94e62!important;
+  --border:rgba(65,83,120,.22)!important;
+  --border-strong:rgba(65,83,120,.34)!important;
+  color:#29364b!important;
+  background:
+    radial-gradient(ellipse at 9% 5%,rgba(231,211,246,.78),transparent 39%),
+    radial-gradient(ellipse at 92% 15%,rgba(196,222,239,.78),transparent 43%),
+    linear-gradient(145deg,#edf0f7 0%,#e5e9f3 54%,#e4eee9 100%)!important;
+}
+body[data-theme="light"] #bg{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(218,195,239,.48),transparent 48%),
+    radial-gradient(circle at 86% 78%,rgba(166,207,211,.4),transparent 54%),
+    linear-gradient(145deg,#edf0f7,#e3e8f2 58%,#e3eee9)!important;
+}
+/* Keep every ordinary text element dark enough on light surfaces. */
+body[data-theme="light"] :is(h1,h2,h3,h4,p,span,label,small,strong,b,em,
+  .hint,.game-name,.game-title,.subtitle,.page-title,.learn-label,
+  .learn-word,.learn-meaning,.learn-progress,.mem-stats,.progress-text,
+  .blank-feedback,.tile-label,.rule,.section-title,.creator-kicker,
+  .creator-credit,.creator-thanks,.status,.status-text){
+  color:#29364b!important;
+}
+body[data-theme="light"] :is(.game-card,.learn-card,.modal-card,.win-card,
+  .creators-card,.cell,.match-item,.blank-option,.blank-slot,.tray,
+  .review-card,.panel,.rule,.progress,.learn-progress,.mem-stats,
+  .back,.mute-btn,#btnTheme){
+  color:#29364b!important;
+  background:linear-gradient(145deg,rgba(248,247,252,.97),rgba(224,234,243,.96))!important;
+  border-color:rgba(76,99,139,.27)!important;
+  box-shadow:0 12px 28px rgba(57,76,111,.13),inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n+1){
+  background:linear-gradient(145deg,#f5effa,#e8e2f3)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n+2){
+  background:linear-gradient(145deg,#eef5f8,#dfeef0)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n){
+  background:linear-gradient(145deg,#f5f3e9,#e8ecdf)!important;
+}
+body[data-theme="light"] :is(.btn:not(.ghost),.btn.check,.btn.primary){
+  color:#fff!important;
+  background:linear-gradient(135deg,#637caf,#7895bd)!important;
+  border-color:rgba(62,84,130,.35)!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] :is(.btn.ghost,.back,.mute-btn,#btnTheme){
+  color:#344763!important;
+  background:linear-gradient(145deg,#f7f6fb,#e2e9f2)!important;
+}
+body[data-theme="light"] :is(input,textarea,select){
+  color:#29364b!important;
+  background:#f8f9fc!important;
+  border:1px solid #aab8cc!important;
+}
+body[data-theme="light"] :is(input,textarea,select)::placeholder{
+  color:#687990!important;opacity:1!important;
+}
+body[data-theme="light"] .tile{
+  color:#29364b!important;
+  background:linear-gradient(145deg,#f7f8fb,#e1e9f2)!important;
+  border-color:rgba(76,99,139,.32)!important;
+}
+body[data-theme="light"] .blank-option,
+body[data-theme="light"] .blank-slot{
+  color:#29364b!important;
+}
+body[data-theme="light"] .blank-option.selected{
+  background:#dce8f7!important;border-color:#718dbd!important;
+}
+body[data-theme="light"] :is(.cell.correct,.blank-slot.correct,.spelling-slot.correct){
+  color:#205e4e!important;background:#d9eee5!important;border-color:#65a58d!important;
+}
+body[data-theme="light"] :is(.cell.wrong,.blank-slot.wrong,.spelling-slot.wrong){
+  color:#873b4b!important;background:#f5e1e5!important;border-color:#cb8290!important;
+}
+body[data-theme="light"] .modal{background:rgba(43,54,78,.3)!important}
+body[data-theme="light"] .modal-card h2,
+body[data-theme="light"] .modal-card p,
+body[data-theme="light"] .creators-card h2{color:#29364b!important}
+body[data-theme="light"] .title,
+body[data-theme="light"] .page-title{
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:#29364b!important;color:#29364b!important;filter:none!important;text-shadow:none!important;
+}
+body[data-theme="light"] :is(.game-name,.learn-word,.learn-meaning,.tile-label){text-shadow:none!important}
+body[data-theme="light"] .spelling-correction{color:#a34356!important}
+
+
+
+/* Final light-theme contrast + colorful soft surfaces */
+body[data-theme="light"]{
+  --bg:#e9e8f5!important;
+  --text:#302b49!important;
+  --muted:#5d5877!important;
+  --dim:#77718f!important;
+  --accent:#7658bd!important;
+  --accent-soft:#a18ad9!important;
+  --success:#287e69!important;
+  --danger:#b84f68!important;
+  --border:rgba(91,75,139,.22)!important;
+  --border-strong:rgba(91,75,139,.36)!important;
+  color:#302b49!important;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(250,211,232,.78),transparent 38%),
+    radial-gradient(ellipse at 92% 12%,rgba(194,218,250,.82),transparent 42%),
+    radial-gradient(ellipse at 55% 100%,rgba(207,235,220,.75),transparent 48%),
+    linear-gradient(145deg,#eeeaf7 0%,#e5e9f6 52%,#e3eee9 100%)!important;
+}
+body[data-theme="light"] #bg{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(247,198,225,.48),transparent 48%),
+    radial-gradient(circle at 86% 78%,rgba(174,204,244,.46),transparent 54%),
+    linear-gradient(145deg,#eeeaf7,#e5e9f6 58%,#e3eee9)!important;
+}
+/* Default readable foreground for text, including elements with old light styles. */
+body[data-theme="light"] :is(h1,h2,h3,h4,p,span,label,small,strong,b,em,
+  li,summary,.game-name,.game-title,.subtitle,.page-title,.learn-label,
+  .learn-word,.learn-meaning,.learn-progress,.mem-stats,.progress-text,
+  .blank-feedback,.tile-label,.rule,.section-title,.creator-kicker,
+  .creator-credit,.creator-thanks,.status,.status-text,.lesson-status-link){
+  color:#302b49!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+/* Pastel cards are tinted, not stark white; all card text stays dark. */
+body[data-theme="light"] :is(.game-card,.learn-card,.modal-card,.win-card,
+  .creators-card,.cell,.match-item,.blank-option,.blank-slot,.tray,
+  .review-card,.panel,.rule,.progress,.learn-progress,.mem-stats){
+  color:#302b49!important;
+  background:linear-gradient(145deg,rgba(245,239,250,.97),rgba(218,229,246,.96))!important;
+  border-color:rgba(91,75,139,.27)!important;
+  box-shadow:0 12px 28px rgba(75,66,115,.13),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n+1){
+  background:linear-gradient(145deg,#f7eaf2,#eee0f1)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n+2){
+  background:linear-gradient(145deg,#eaf2fb,#dceafa)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n){
+  background:linear-gradient(145deg,#f4f0df,#e4eddf)!important;
+}
+/* Buttons with white labels retain a sufficiently saturated background. */
+body[data-theme="light"] :is(.btn:not(.ghost),.btn.check,.btn.primary){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:linear-gradient(135deg,#7055b4,#8b78ca)!important;
+  border-color:rgba(76,58,133,.35)!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] :is(.btn.ghost,.back,.mute-btn,#btnTheme){
+  color:#40365f!important;
+  -webkit-text-fill-color:#40365f!important;
+  background:linear-gradient(145deg,#eee9f7,#dce5f4)!important;
+  border-color:rgba(91,75,139,.28)!important;
+}
+body[data-theme="light"] :is(input,textarea,select){
+  color:#302b49!important;
+  -webkit-text-fill-color:#302b49!important;
+  background:#f0eff8!important;
+  border:1px solid #b5accf!important;
+}
+body[data-theme="light"] :is(input,textarea,select)::placeholder{
+  color:#716987!important;opacity:1!important;-webkit-text-fill-color:#716987!important;
+}
+body[data-theme="light"] .tile{
+  color:#302b49!important;
+  -webkit-text-fill-color:#302b49!important;
+  background:linear-gradient(145deg,#eeeafa,#dce7f5)!important;
+  border-color:rgba(91,75,139,.32)!important;
+}
+body[data-theme="light"] :is(.blank-option,.blank-slot){
+  color:#302b49!important;-webkit-text-fill-color:#302b49!important;
+}
+body[data-theme="light"] .blank-option.selected{
+  background:#dcd4f2!important;border-color:#8b78ca!important;
+}
+body[data-theme="light"] :is(.cell.correct,.blank-slot.correct,.spelling-slot.correct){
+  color:#205e4e!important;-webkit-text-fill-color:#205e4e!important;
+  background:#d9eee5!important;border-color:#65a58d!important;
+}
+body[data-theme="light"] :is(.cell.wrong,.blank-slot.wrong,.spelling-slot.wrong){
+  color:#873b4b!important;-webkit-text-fill-color:#873b4b!important;
+  background:#f5e1e8!important;border-color:#cb8298!important;
+}
+body[data-theme="light"] .modal{background:rgba(43,42,70,.34)!important}
+body[data-theme="light"] .modal-card h2,
+body[data-theme="light"] .modal-card p,
+body[data-theme="light"] .creators-card h2{color:#302b49!important;-webkit-text-fill-color:#302b49!important}
+body[data-theme="light"] :is(.title,.page-title){
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:#302b49!important;color:#302b49!important;filter:none!important;text-shadow:none!important;
+}
+body[data-theme="light"] :is(.spelling-correction){color:#a34356!important;-webkit-text-fill-color:#a34356!important}
+
+
+/* Memory cards: clean white faces with black, readable text in light theme */
+body[data-theme="light"] .mem-card .mem-face,
+body[data-theme="light"] .mem-card .mem-back,
+body[data-theme="light"] .mem-card .mem-front,
+body[data-theme="light"] .mem-card.matched .mem-front{
+  background:#f6f0e4!important;
+  color:#171513!important;
+  -webkit-text-fill-color:#111111!important;
+  border:1px solid #e2d7c5!important;
+  box-shadow:0 4px 12px rgba(74,58,35,.09)!important;
+}
+body[data-theme="light"] .mem-card .mem-symbol{
+  color:#171513!important;
+  -webkit-text-fill-color:#171513!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] .mem-card.matched .mem-front{
+  color:#171513!important;
+  -webkit-text-fill-color:#171513!important;
+}
+
+
+/* Whole-game light theme: muted warm cream, sage and dusty rose. */
+body[data-theme="light"]{
+  --bg:#eee9df!important;
+  --text:#34332f!important;
+  --muted:#69665e!important;
+  --dim:#858076!important;
+  --accent:#7c8d7a!important;
+  --accent-soft:#a6b19a!important;
+  --success:#638b78!important;
+  --danger:#b97878!important;
+  --border:rgba(91,83,69,.16)!important;
+  --border-strong:rgba(91,83,69,.25)!important;
+  color:#34332f!important;
+  background:linear-gradient(145deg,#eee9df 0%,#e9e4d9 52%,#e5e7df 100%)!important;
+}
+body[data-theme="light"] #bg{
+  background:radial-gradient(ellipse at 12% 8%,rgba(222,205,181,.38),transparent 44%),
+             radial-gradient(ellipse at 90% 78%,rgba(190,205,187,.32),transparent 48%),
+             linear-gradient(145deg,#eee9df,#e7e4da 58%,#e3e7df)!important;
+}
+body[data-theme="light"] :is(.game-card,.learn-card,.modal-card,.creators-card,.review-card,.blank-option,.blank-slot,.cell,.mem-card .mem-face){
+  color:#34332f!important;
+  background:#f4f0e7!important;
+  border-color:#d9d2c4!important;
+  box-shadow:0 5px 16px rgba(75,67,52,.07)!important;
+}
+body[data-theme="light"] :is(.game-name,.subtitle,.page-title,.learn-label,.learn-progress,.game-title,.creators-card h2){
+  color:#4d5148!important;
+  -webkit-text-fill-color:#4d5148!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] :is(.btn,.blank-option,.tile,.game-card){
+  text-shadow:none!important;
+}
+body[data-theme="light"] .btn{
+  color:#fffdf8!important;
+  background:linear-gradient(145deg,#829581,#718574)!important;
+  box-shadow:0 4px 11px rgba(80,103,82,.14)!important;
+}
+body[data-theme="light"] .btn.ghost,
+body[data-theme="light"] :is(.mute-btn,#btnTheme,.back){
+  color:#4a5148!important;
+  background:#e4e0d5!important;
+  border:1px solid #d2cbbb!important;
+  box-shadow:0 3px 10px rgba(75,67,52,.06)!important;
+}
+body[data-theme="light"] :is(input,textarea,select){
+  color:#34332f!important;
+  background:#f7f3eb!important;
+  border-color:#d5cebf!important;
+}
+body[data-theme="light"] :is(input,textarea,select)::placeholder{color:#898477!important;}
+body[data-theme="light"] .cell{background:#e9e5da!important;}
+body[data-theme="light"] :is(.blank-option,.blank-slot){background:#f4f0e7!important;color:#34332f!important;}
+body[data-theme="light"] .mem-card .mem-face,
+body[data-theme="light"] .mem-card .mem-back,
+body[data-theme="light"] .mem-card .mem-front,
+body[data-theme="light"] .mem-card.matched .mem-front{
+  background:#f4f0e7!important;color:#292823!important;-webkit-text-fill-color:#292823!important;
+  border:1px solid #d9d2c4!important;box-shadow:0 4px 12px rgba(74,58,35,.07)!important;
+}
+body[data-theme="light"] .mem-card .mem-symbol{color:#292823!important;-webkit-text-fill-color:#292823!important;text-shadow:none!important;}
+body[data-theme="light"] .modal{background:rgba(54,52,45,.24)!important;}
+body[data-theme="light"] :is(.progress,.progress-bar){background:#dcd7ca!important;}
+body[data-theme="light"] :is(.progress-fill,.progress-inner){background:#829581!important;}
+body[data-theme="light"] :focus-visible{outline-color:#879783!important;}
+
+
+
+/* Final refined light palette: soft ivory background, subtle color accents, true dark text. */
+body[data-theme="light"]{
+  --bg:#eeece5!important;
+  --text:#171715!important;
+  --muted:#45443f!important;
+  --dim:#66645d!important;
+  --accent:#8b9caf!important;
+  --accent-soft:#a8b8c5!important;
+  --success:#9ab8a4!important;
+  --danger:#c58f91!important;
+  --border:rgba(76,78,72,.18)!important;
+  --border-strong:rgba(76,78,72,.28)!important;
+  color:#171715!important;
+  background:linear-gradient(140deg,#eeece5 0%,#e9e9e2 48%,#e6eae5 100%)!important;
+}
+body[data-theme="light"] #bg{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(225,211,190,.42),transparent 43%),
+    radial-gradient(ellipse at 88% 18%,rgba(196,211,224,.38),transparent 45%),
+    radial-gradient(ellipse at 78% 88%,rgba(198,216,201,.34),transparent 46%),
+    linear-gradient(140deg,#eeece5,#e9e9e2 54%,#e6eae5)!important;
+}
+/* Keep every ordinary label and heading genuinely dark, including gradient headings. */
+body[data-theme="light"] :is(h1,h2,h3,h4,p,span,label,small,strong,b,em,li,
+  .title,.page-title,.game-title,.game-name,.subtitle,.learn-label,.learn-word,
+  .learn-meaning,.learn-progress,.mem-stats,.progress-text,.blank-feedback,
+  .tile-label,.rule,.section-title,.creator-kicker,.creator-credit,
+  .creator-thanks,.status,.status-text,.lesson-status-link){
+  color:#171715!important;
+  -webkit-text-fill-color:#171715!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] :is(.title,.page-title){
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  filter:none!important;
+}
+/* Cards are warm ivory, with a few quiet pastel variations so the screen isn't flat white. */
+body[data-theme="light"] :is(.game-card,.learn-card,.modal-card,.win-card,
+  .creators-card,.cell,.match-item,.blank-option,.blank-slot,.tray,
+  .review-card,.panel,.rule,.progress,.learn-progress,.mem-stats,
+  .mem-card .mem-face,.mem-card .mem-back,.mem-card .mem-front){
+  color:#171715!important;
+  background:#f4f1e9!important;
+  border-color:#d7d2c7!important;
+  box-shadow:0 5px 16px rgba(55,53,45,.07)!important;
+}
+body[data-theme="light"] .game-card:nth-child(3n+1){background:#f2e9e8!important;}
+body[data-theme="light"] .game-card:nth-child(3n+2){background:#e9eff2!important;}
+body[data-theme="light"] .game-card:nth-child(3n){background:#eaf0e7!important;}
+body[data-theme="light"] :is(.cell,.tile,.blank-option,.blank-slot,.tray,.match-item){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;
+  background:#eeeae1!important;border-color:#d5d0c5!important;
+}
+body[data-theme="light"] .tile:nth-child(3n+1){background:#eee8f0!important;}
+body[data-theme="light"] .tile:nth-child(3n+2){background:#e7eef1!important;}
+body[data-theme="light"] .tile:nth-child(3n){background:#e9efe6!important;}
+/* Buttons use muted color, not neon; labels stay dark for consistency. */
+body[data-theme="light"] :is(.btn:not(.ghost),.btn.check,.btn.primary){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;
+  background:linear-gradient(135deg,#c5d1d9,#b9c9c1)!important;
+  border:1px solid #aebdb8!important;
+  box-shadow:0 4px 11px rgba(68,82,78,.12)!important;
+  text-shadow:none!important;
+}
+body[data-theme="light"] .btn.ghost,
+body[data-theme="light"] :is(.back,.mute-btn,#btnTheme){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;
+  background:#e5e2d9!important;border:1px solid #d0cbbf!important;
+  box-shadow:0 3px 9px rgba(55,53,45,.05)!important;
+}
+body[data-theme="light"] :is(input,textarea,select){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;
+  background:#f5f2eb!important;border:1px solid #cfc9bc!important;
+}
+body[data-theme="light"] :is(input,textarea,select)::placeholder{color:#66635b!important;-webkit-text-fill-color:#66635b!important;opacity:1!important;}
+body[data-theme="light"] .mem-card .mem-face,
+body[data-theme="light"] .mem-card .mem-back,
+body[data-theme="light"] .mem-card .mem-front,
+body[data-theme="light"] .mem-card.matched .mem-front{
+  background:#f3efe5!important;color:#171715!important;-webkit-text-fill-color:#171715!important;
+  border:1px solid #d6cfc0!important;box-shadow:0 4px 12px rgba(55,48,35,.07)!important;
+}
+body[data-theme="light"] .mem-card .mem-symbol{color:#171715!important;-webkit-text-fill-color:#171715!important;text-shadow:none!important;}
+body[data-theme="light"] :is(.cell.correct,.blank-slot.correct,.spelling-slot.correct){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;background:#dce9df!important;border-color:#9bb7a1!important;
+}
+body[data-theme="light"] :is(.cell.wrong,.blank-slot.wrong,.spelling-slot.wrong){
+  color:#171715!important;-webkit-text-fill-color:#171715!important;background:#f0e0df!important;border-color:#c9a09d!important;
+}
+body[data-theme="light"] .blank-option.selected{background:#e3e6ef!important;border-color:#aab6ca!important;}
+body[data-theme="light"] .modal{background:rgba(40,39,34,.24)!important;}
+body[data-theme="light"] :is(.progress,.progress-bar){background:#dedbd1!important;}
+body[data-theme="light"] :is(.progress-fill,.progress-inner){background:#aebfb1!important;}
+body[data-theme="light"] :focus-visible{outline-color:#879b9a!important;}
+
+
+/* LIGHT THEME — soft colorful glass palette */
+body[data-theme="light"]{
+  --bg:#f7f2ff;--accent:#8b5cf6;--accent-soft:#c084fc;
+  --success:#0f9f8b;--danger:#e45b83;--text:#30204f;
+  --muted:rgba(57,42,88,.76);--dim:rgba(57,42,88,.55);
+  --border:rgba(126,91,190,.22);--border-strong:rgba(126,91,190,.36);
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(255,190,224,.78),transparent 35%),
+    radial-gradient(ellipse at 92% 10%,rgba(174,213,255,.82),transparent 36%),
+    radial-gradient(ellipse at 82% 88%,rgba(190,238,218,.7),transparent 34%),
+    radial-gradient(ellipse at 12% 90%,rgba(255,220,170,.62),transparent 34%),
+    linear-gradient(140deg,#fffaff 0%,#f2eaff 48%,#eaf4ff 100%) !important;
+  color:var(--text)!important;
+}
+body[data-theme="light"] #bg{
+  background:
+    radial-gradient(circle at 12% 16%,rgba(255,158,210,.48),transparent 43%),
+    radial-gradient(circle at 86% 16%,rgba(126,184,255,.42),transparent 46%),
+    radial-gradient(circle at 78% 88%,rgba(105,220,185,.32),transparent 45%),
+    radial-gradient(circle at 12% 88%,rgba(255,198,116,.32),transparent 42%),
+    linear-gradient(145deg,#fffaff,#f1eaff 52%,#eaf4ff) !important;
+}
+body[data-theme="light"] .title{
+  background:linear-gradient(100deg,#8b5cf6 0%,#ec69ad 38%,#e99a43 68%,#28a99b 100%) !important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;filter:drop-shadow(0 5px 15px rgba(145,91,205,.18))!important;
+}
+body[data-theme="light"] :is(.page-title,.game-title,.creators-card h2){
+  color:#6941a5!important;
+  text-shadow:0 2px 12px rgba(164,112,210,.12);
+}
+body[data-theme="light"] :is(.game-card,.learn-card,.modal-card,.creators-card,.cell,.rule,.review-card){
+  color:#382653!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,237,255,.76))!important;
+  border:1px solid rgba(151,119,197,.28)!important;
+  box-shadow:0 12px 30px rgba(103,77,145,.12),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+body[data-theme="light"] .game-card:nth-child(4n+1){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,224,240,.78))!important;border-color:rgba(225,139,184,.36)!important}
+body[data-theme="light"] .game-card:nth-child(4n+2){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(224,235,255,.82))!important;border-color:rgba(126,164,221,.34)!important}
+body[data-theme="light"] .game-card:nth-child(4n+3){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(222,246,236,.82))!important;border-color:rgba(112,183,154,.34)!important}
+body[data-theme="light"] .game-card:nth-child(4n){background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,211,.82))!important;border-color:rgba(218,171,105,.34)!important}
+body[data-theme="light"] .game-card:hover:not(:disabled){
+  box-shadow:0 17px 34px rgba(105,78,149,.17),0 0 22px rgba(174,130,226,.14)!important;
+}
+body[data-theme="light"] :is(.game-name,.subtitle,.learn-label,.learn-progress,.mem-stats,.progress-text){
+  color:#62477f!important;
+}
+body[data-theme="light"] .btn{
+  color:#fff!important;
+  background:linear-gradient(120deg,#9870f2 0%,#d77bb9 52%,#65b9b0 100%)!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:0 8px 20px rgba(143,102,190,.2),inset 0 1px rgba(255,255,255,.48)!important;
+}
+body[data-theme="light"] .btn.ghost,
+body[data-theme="light"] .back,
+body[data-theme="light"] .mute-btn,
+body[data-theme="light"] #btnTheme{
+  color:#60427f!important;
+  background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(239,230,255,.78))!important;
+  border:1px solid rgba(142,111,190,.28)!important;
+}
+body[data-theme="light"] :is(.progress,.learn-progress,.mem-stats,.back,.mute-btn){
+  background:linear-gradient(120deg,rgba(255,255,255,.82),rgba(239,232,255,.76))!important;
+  border-color:rgba(145,113,190,.25)!important;color:#60477e!important;
+}
+body[data-theme="light"] :is(.progress-fill,.progress-inner){
+  background:linear-gradient(90deg,#9a75f2,#e58ab9,#62bcae)!important;
+}
+body[data-theme="light"] :is(.cell,.blank-option,.blank-slot,.spelling-slot,.spelling-letter){
+  color:#3e2b59!important;background:linear-gradient(145deg,#fff, #f1eaff)!important;
+  border-color:rgba(143,112,190,.3)!important;
+  box-shadow:0 5px 14px rgba(102,79,142,.09),inset 0 1px #fff!important;
+}
+body[data-theme="light"] :is(.blank-option:hover,.spelling-letter:hover,.cell:hover){
+  border-color:#b18be9!important;background:linear-gradient(145deg,#fff,#f8e8f4)!important;
+}
+body[data-theme="light"] :is(input,textarea,select){
+  color:#382653!important;-webkit-text-fill-color:#382653!important;
+  background:rgba(255,255,255,.86)!important;border:1px solid rgba(139,105,183,.32)!important;
+}
+body[data-theme="light"] :is(input,textarea,select)::placeholder{color:#8b7b9d!important;-webkit-text-fill-color:#8b7b9d!important}
+body[data-theme="light"] :is(.mem-card .mem-face,.mem-card .mem-back,.mem-card .mem-front,.mem-card.matched .mem-front){
+  color:#3c2b56!important;-webkit-text-fill-color:#3c2b56!important;
+  background:linear-gradient(145deg,#fff,#f2eaff)!important;border:1px solid rgba(147,112,194,.3)!important;
+  box-shadow:0 6px 16px rgba(103,77,145,.12)!important;
+}
+body[data-theme="light"] :is(.cell.correct,.blank-slot.correct,.spelling-slot.correct){
+  color:#176b5b!important;-webkit-text-fill-color:#176b5b!important;background:#d9f5e9!important;border-color:#8bd0b5!important;
+}
+body[data-theme="light"] :is(.cell.wrong,.blank-slot.wrong,.spelling-slot.wrong){
+  color:#963c61!important;-webkit-text-fill-color:#963c61!important;background:#ffe1eb!important;border-color:#efa0bb!important;
+}
+body[data-theme="light"] .blank-option.selected{background:#e8ddff!important;border-color:#ae91e9!important}
+body[data-theme="light"] .modal{background:rgba(68,48,93,.22)!important}
+body[data-theme="light"] :focus-visible{outline-color:#9870e8!important}
+
+
+
+/* Soft sage-green buttons across the light theme */
+body[data-theme="light"] :is(button,.btn,.back,.mute-btn,#btnTheme) {
+  --light-button-green: #ccebd8;
+}
+body[data-theme="light"] :is(.btn:not(.ghost),.btn.check,.btn.primary) {
+  background: linear-gradient(135deg, #d9f2df 0%, #c4e8d1 55%, #b8dfc8 100%) !important;
+  border: 1px solid rgba(75, 145, 103, .28) !important;
+  color: #234b35 !important;
+  box-shadow: 0 5px 14px rgba(80, 145, 105, .13), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+body[data-theme="light"] :is(.btn.ghost,.back,.mute-btn,#btnTheme) {
+  background: linear-gradient(135deg, #e5f5e9 0%, #d2ecda 100%) !important;
+  border: 1px solid rgba(75, 145, 103, .24) !important;
+  color: #28543a !important;
+  box-shadow: 0 4px 12px rgba(80, 145, 105, .10), inset 0 1px 0 rgba(255,255,255,.78) !important;
+}
+body[data-theme="light"] :is(.btn,.back,.mute-btn,#btnTheme):hover:not(:disabled) {
+  background: linear-gradient(135deg, #d3efdc 0%, #bde3ca 100%) !important;
+  border-color: rgba(65, 130, 91, .38) !important;
+}
+body[data-theme="light"] :is(.btn,.back,.mute-btn,#btnTheme):disabled {
+  opacity: .58;
+}
+
+
+
+/* Home title: give the full word comfortable room so no letters are clipped. */
+#screen-home .title{
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  padding:5px 12px 8px;
+  flex:0 0 auto;
+  overflow:visible;
+  line-height:1.12;
+  letter-spacing:-1.1px;
+  box-sizing:content-box;
+}
+@media(max-width:520px){
+  #screen-home .title{
+    max-width:calc(100vw - 34px);
+    padding-left:10px;
+    padding-right:10px;
+    letter-spacing:-.9px;
+    font-size:calc(clamp(40px,12vw,62px) * var(--game-font-scale,1));
+  }
+}
+
+/* Memory cards: clean, plain surfaces with only a question mark on the back.
+   Keep the same restrained treatment in dark and black themes. */
+body:not([data-theme="light"]) .mem-back{
+  background:#30273d!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:not([data-theme="light"]) .mem-back::after{
+  content:none!important;
+  display:none!important;
+}
+body:not([data-theme="light"]) .mem-symbol{
+  color:#eeeeF2!important;
+  -webkit-text-fill-color:#eeeeF2!important;
+  font-size:calc((clamp(34px,10vw,54px)) * var(--game-font-scale,1))!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+  transform:none!important;
+  animation:none!important;
+}
+
+
+
+/* Final mobile usability pass: centered actions, comfortable touch targets,
+   safe-area spacing, and layouts that stay inside narrow phone screens. */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .screen {
+    align-items: stretch;
+    text-align: center;
+    padding-left: calc(12px + var(--safe-left));
+    padding-right: calc(12px + var(--safe-right));
+  }
+
+  .screen > :is(.page-title, .game-title, .subtitle, .lesson-status-link, .learn-progress, .mem-stats) {
+    align-self: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  /* Keep the home title fully visible on small screens. */
+  #screen-home {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #screen-home .title {
+    width: auto;
+    max-width: 100%;
+    padding: 4px 8px 7px;
+    font-size: calc(clamp(38px, 10.5vw, 58px) * var(--game-font-scale, 1));
+    letter-spacing: -1px;
+    line-height: 1.12;
+    overflow: visible;
+  }
+  #screen-home .subtitle {
+    width: 100%;
+    max-width: 390px;
+    margin-inline: auto;
+  }
+  #btnStart, #btnCreators {
+    display: block;
+    width: min(100%, 330px);
+    min-height: 50px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Center main action buttons while keeping the fixed Back control in its
+     familiar top-left position. */
+  .screen .btn:not(.back) {
+    display: block;
+    width: fit-content;
+    min-width: min(100%, 180px);
+    max-width: 100%;
+    min-height: 48px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    touch-action: manipulation;
+  }
+
+  #screen-lessons .lesson-grid {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  #screen-lessons .lesson-grid .btn {
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #screen-lesson .lesson-status-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  #screen-lesson .game-menu {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    justify-items: stretch;
+  }
+  #screen-lesson .game-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 96px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+
+  #screen-learn .learn-card {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  #screen-learn .learn-navigation {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    justify-content: center;
+    gap: 10px;
+  }
+  #screen-learn .learn-navigation .btn {
+    width: calc(50% - 5px);
+    min-width: 0;
+    margin: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  #screen-puzzle .board,
+  #screen-puzzle .tray,
+  #screen-memory .memory-grid,
+  #screen-match .match-wrap,
+  #screen-spelling .spelling-card,
+  #screen-blank .blank-question-card {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #screen-puzzle .board {
+    width: min(92vw, 48vh, 430px);
+  }
+  #screen-puzzle .tray {
+    width: min(100%, 460px);
+    justify-content: center;
+  }
+  #btnCheck,
+  #btnConfirmMatch,
+  #btnSpellingCheck,
+  #btnCheckBlank,
+  #btnNextBlank {
+    width: min(100%, 340px);
+    min-height: 50px;
+    margin: 12px auto 0;
+  }
+
+  #screen-match .match-wrap {
+    width: 100%;
+  }
+  #screen-match #btnConfirmMatch {
+    display: block;
+    margin-inline: auto;
+  }
+  #screen-spelling .spelling-card {
+    width: 100%;
+  }
+  #screen-blank .blank-question-card {
+    width: 100%;
+  }
+  #screen-blank .blank-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+  #screen-blank .blank-actions .btn {
+    flex: 1 1 150px;
+    width: auto;
+    min-width: min(100%, 150px);
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .modal {
+    padding: max(12px, var(--safe-top)) max(12px, var(--safe-right))
+             max(12px, var(--safe-bottom)) max(12px, var(--safe-left));
+  }
+  .modal-card,
+  .win-card {
+    width: min(100%, 430px);
+    max-width: 100%;
+    margin: auto;
+    align-items: center;
+    text-align: center;
+  }
+  .modal-card .btn,
+  .win-card .btn {
+    width: min(100%, 320px);
+  }
+
+  .back {
+    max-width: 38vw;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .progress {
+    max-width: 48vw;
+  }
+  .mute-btn, #btnTheme {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  img, video, canvas, svg {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .screen {
+    padding-left: calc(10px + var(--safe-left));
+    padding-right: calc(10px + var(--safe-right));
+  }
+  #screen-home .title {
+    font-size: calc(clamp(36px, 10.2vw, 44px) * var(--game-font-scale, 1));
+    letter-spacing: -.8px;
+  }
+  #screen-lesson .game-menu {
+    gap: 8px;
+  }
+  #screen-lesson .game-card {
+    min-height: 88px;
+    padding: 10px 5px;
+  }
+  #screen-lesson .game-name {
+    font-size: calc(clamp(10px, 3.2vw, 12px) * var(--game-font-scale, 1));
+  }
+  #screen-learn .learn-navigation {
+    gap: 7px;
+  }
+  #screen-learn .learn-navigation .btn {
+    font-size: calc(12px * var(--game-font-scale, 1));
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  #btnCheck, #btnConfirmMatch, #btnSpellingCheck, #btnCheckBlank, #btnNextBlank {
+    width: min(100%, 300px);
+  }
+}
+
+/* Mobile landscape: use the available width without letting controls collide. */
+@media (max-width: 700px) and (orientation: landscape) {
+  .screen {
+    align-items: center;
+  }
+  .screen > * {
+    max-width: 100%;
+  }
+  #screen-home .title {
+    font-size: calc(clamp(34px, 7vw, 48px) * var(--game-font-scale, 1));
+  }
+  #screen-lesson .game-menu {
+    max-width: 560px;
+  }
+  #screen-puzzle .board {
+    width: min(46vw, 52vh, 310px);
+  }
+  #screen-puzzle .tray {
+    width: min(92vw, 520px);
+  }
+}
+
 </style>
 <meta name="theme-color" content="#260078"><style>:root{--game-font-scale:1.1}</style></head>
 <body>
@@ -2103,11 +2940,12 @@ body[data-theme="light"] :is(*, *::before, *::after){
   })();
 
 
-  const LESSON_COUNT = 3;
+  const LESSON_COUNT = 4;
   const LESSON_TITLES = {
     1: "Lesson 1 'My Nationality'",
     2: "Lesson 2 'My Week'",
-    3: "Lesson 3 'My Abilities'"
+    3: "Lesson 3 'My Abilities'",
+    4: "Lesson 4 'My Health'"
   };
   const MEMORY_PAIRS = 6;
   const PUZZLE_SIZE  = 9;
@@ -2427,6 +3265,18 @@ body[data-theme="light"] :is(*, *::before, *::after){
       window.LESSON_BLANK_CONFIG = {};
       const s = document.createElement('script');
       s.id  = 'lesson-script';
+      const embedded = window.__INLINE_LESSONS && window.__INLINE_LESSONS[n - 1];
+      if (embedded) {
+        window.LESSON_DATA = Array.isArray(embedded.words) ? embedded.words : [];
+        window.LESSON_BLANK_RULES = Array.isArray(embedded.rules) ? embedded.rules : [];
+        window.LESSON_BLANK_CONFIG = embedded.config || {};
+        resolve({
+          words: window.LESSON_DATA,
+          blankRules: window.LESSON_BLANK_RULES,
+          blankConfig: window.LESSON_BLANK_CONFIG
+        });
+        return;
+      }
       s.src = './lesson' + n + '/code.js';
       s.onload  = () => resolve({
         words: Array.isArray(window.LESSON_DATA) ? window.LESSON_DATA : [],
@@ -3536,5 +4386,5 @@ body[data-theme="light"] :is(*, *::before, *::after){
 })();
 </script>
 
-<script>if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{}));}<\/script></body>
+<script>window.__INLINE_LESSONS = [{"words":[{"name":"North America","meaning":"آمریکا ی شمالی"},{"name":"Continents","meaning":"قاره ها"},{"name":"Europe","meaning":"اروپا"},{"name":"Australia","meaning":"استرالیا"},{"name":"Asia","meaning":"آسیا"},{"name":"China","meaning":"چین"},{"name":"Iran","meaning":"ایران"},{"name":"South america","meaning":"آمیرکا ی جنوبی"},{"name":"Africa","meaning":"آفریقا"},{"name":"Countries","meaning":"کشور ها"},{"name":"German","meaning":"آلمانی"},{"name":"Germany","meaning":"آلمان"},{"name":"Japan","meaning":"ژاپن"},{"name":"Indonesia","meaning":"اندونزی"},{"name":"India","meaning":"هند"},{"name":"Egypt","meaning":"مصر"},{"name":"Italy","meaning":"ایتالیا"},{"name":"Iraq","meaning":"عراق"},{"name":"nationality","meaning":"ملیّت"},{"name":"cousin","meaning":"عمو زاده/خاله زاده"},{"name":"beautiful","meaning":"زیبا/بزرگ"},{"name":"country","meaning":"کشور"},{"name":"pronunciation","meaning":"تلفظ"},{"name":"role play","meaning":"نقش بازی کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"day","meaning":"روز"},{"name":"Gym","meaning":"باشگاه"},{"name":"library","meaning":"کتابخانه"},{"name":"play sports","meaning":"ورزش کردن"},{"name":"visit relatives","meaning":"ملاقات خویشاوندان"},{"name":"relax","meaning":"استراحت"},{"name":"school","meaning":"مدرسه"},{"name":"shopping","meaning":"خرید کردن"},{"name":"study lessons","meaning":"درس خواندن"},{"name":"watch tv","meaning":"تماشای تلوزیون"},{"name":"Week","meaning":"هفته"},{"name":"Saturday","meaning":"شنبه"},{"name":"Sunday","meaning":"یک شنبه"},{"name":"Monday","meaning":"دوشنبه"},{"name":"Tuesday","meaning":"سه شنبه"},{"name":"Wednesday","meaning":"چهار شنبه"},{"name":"Thursday","meaning":"پنج شنبه"},{"name":"Friday","meaning":"جمعه"},{"name":"Night","meaning":"شب"},{"name":"Morning","meaning":"صبح"},{"name":"afternoon","meaning":"بعد از ظهر"},{"name":"evening","meaning":"عصر"},{"name":"midnight","meaning":"نیمه شب"},{"name":"midday","meaning":"ظهر"},{"name":"sunrise","meaning":"طلوع خورشید"},{"name":"sunset","meaning":"غروب خورشید"},{"name":"go to the gym","meaning":"رفتن به باشگاه"},{"name":"go to school","meaning":"رفتن به مدرسه"},{"name":"Weekdays","meaning":"روز های کاری"},{"name":"the Weekend","meaning":"آخر هفته"},{"name":"correct","meaning":"صحیح"},{"name":"activities","meaning":"فعالیت ها"},{"name":"relatives","meaning":"قوم و خویشان"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"cook food","meaning":"غذا پختن"},{"name":"draw","meaning":"نقاشی کشیدن"},{"name":"make a cake","meaning":"کیک پختن"},{"name":"puzzle","meaning":"معما"},{"name":"read","meaning":"خواندن"},{"name":"ride a bicycle","meaning":"دوچرخه سواری"},{"name":"ride a horse","meaning":"اسب سواری"},{"name":"run","meaning":"دویدن"},{"name":"speak","meaning":"صحبت کردن"},{"name":"swim","meaning":"شنا کردن"},{"name":"take photos","meaning":"عکس گرفتن"},{"name":"tea","meaning":"چای"},{"name":"very good","meaning":"خیلی خوب"},{"name":"well","meaning":"خوب"},{"name":"make","meaning":"ساختن"},{"name":"drawing book","meaning":"دفتر نقاشی"},{"name":"work with a computer","meaning":"کارکردن با یک کامپیوتر"},{"name":"playing football","meaning":"فوتبال بازی کردن"},{"name":"recite the Holy Quran","meaning":"تلاوت قرآن کریم"},{"name":"serach the web","meaning":"گشت و گزار در اینترنت"},{"name":"play chess","meaning":"شطرنج بازی کردن"},{"name":"ability","meaning":"توانایی"},{"name":"bicycle","meaning":"دوچرخه"},{"name":"between","meaning":"بین"},{"name":"use","meaning":"استفاده کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"headache","meaning":"سردرد"},{"name":"sore throat","meaning":"سوزش گلو"},{"name":"toothache","meaning":"دندان درد"},{"name":"earache","meaning":"گوش درد"},{"name":"running nose","meaning":"آبریزش بینی"},{"name":"backache","meaning":"کمر درد"},{"name":"sore eyes","meaning":"سوزش چشم"},{"name":"stomachache","meaning":"شکم درد"},{"name":"flu","meaning":"آنفولانزا"},{"name":"pain","meaning":"درد"},{"name":"Health","meaning":"سلامتی"},{"name":"doctor","meaning":"دکتر"}],"rules":[],"config":{"questionCount":10}}];</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(reg=>reg.update()).catch(()=>{}));}</script></body>
 </html>
