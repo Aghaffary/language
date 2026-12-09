@@ -1,4 +1,4 @@
-const CACHE='language-single-mxfvjswg';
+const CACHE='language-single-mxgdskot';
 const CORE=['./index.html'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
