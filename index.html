@@ -3155,40 +3155,89 @@ body:not([data-theme="light"]) .mem-symbol{
     show('learn');
   });
 
-  function getMaleEnglishVoice(){
+  function getEnglishVoice(){
     if(!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices().filter(voice => /^en(?:-|$)/i.test(voice.lang || ''));
-    const maleNames = /\b(male|david|mark|guy|christopher|eric|brian|daniel|james|thomas|alex|fred|ralph|aaron|andrew|arthur|george|oliver|ryan|matthew|jason|michael|tom|lee|paul|peter|richard|william|microsoft david|microsoft mark|microsoft guy|google uk english male)\b/i;
-    const femaleNames = /\b(female|zira|susan|hazel|samantha|karen|victoria|aria|jenny|sara|sarah|linda|heera|eva|siri female)\b/i;
-    return voices.find(voice => String(voice.gender || '').toLowerCase() === 'male' && !femaleNames.test(voice.name || ''))
-      || voices.find(voice => maleNames.test(voice.name || '') && !femaleNames.test(voice.name || ''))
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(voice => /^en(?:-|$)/i.test(voice.lang || '') && voice.default)
+      || voices.find(voice => /^en(?:-|$)/i.test(voice.lang || ''))
       || null;
   }
-  window.__getMaleEnglishVoice = getMaleEnglishVoice;
+  window.__getEnglishVoice = getEnglishVoice;
+
+  // Online fallback: Google Translate's English MP3 speech endpoint.
+  // It needs an internet connection and does not require an API key.
+  // The endpoint is unofficial and may be rate-limited or changed by its provider.
+  function speakRemoteEnglishWord(text){
+    const cleanText = String(text || '').trim();
+    if(!cleanText) return false;
+    try {
+      if(window.__activeRemoteSpeech){
+        window.__activeRemoteSpeech.pause();
+        window.__activeRemoteSpeech = null;
+      }
+      const audio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(cleanText));
+      audio.preload = 'auto';
+      audio.volume = 1;
+      window.__activeRemoteSpeech = audio;
+      audio.onended = audio.onerror = () => {
+        if(window.__activeRemoteSpeech === audio) window.__activeRemoteSpeech = null;
+      };
+      const playResult = audio.play();
+      if(playResult && typeof playResult.catch === 'function'){
+        playResult.catch(() => {
+          if(window.__activeRemoteSpeech === audio) window.__activeRemoteSpeech = null;
+          const learnButton = document.querySelector('#btnLearnSpeak');
+          if(learnButton) learnButton.title = 'Online speech could not be loaded. Check your internet connection.';
+        });
+      }
+      return true;
+    } catch(error) {
+      window.__activeRemoteSpeech = null;
+      return false;
+    }
+  }
+
   function speakEnglishWord(text){
-    if(!text || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return false;
-    const voice = getMaleEnglishVoice();
-    if(!voice) return false;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(String(text));
+    const cleanText = String(text || '').trim();
+    if(!cleanText) return false;
+    const hasBrowserTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const voice = hasBrowserTTS ? getEnglishVoice() : null;
+
+    // If the device has no English voice, use online MP3 speech instead.
+    if(!voice) return speakRemoteEnglishWord(cleanText);
+
+    const synth = window.speechSynthesis;
+    const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.lang = voice.lang || 'en-US';
     utterance.voice = voice;
     utterance.rate = 0.9;
-    window.speechSynthesis.speak(utterance);
-    return true;
+    utterance.volume = 1;
+    synth.cancel();
+    synth.resume();
+    if(window.__activeRemoteSpeech){
+      window.__activeRemoteSpeech.pause();
+      window.__activeRemoteSpeech = null;
+    }
+    window.__activeSpeechUtterance = utterance;
+    utterance.onend = () => { if(window.__activeSpeechUtterance === utterance) window.__activeSpeechUtterance = null; };
+    utterance.onerror = () => {
+      if(window.__activeSpeechUtterance === utterance) window.__activeSpeechUtterance = null;
+      speakRemoteEnglishWord(cleanText);
+    };
+    try { synth.speak(utterance); return true; }
+    catch(error) {
+      window.__activeSpeechUtterance = null;
+      return speakRemoteEnglishWord(cleanText);
+    }
   }
   window.__speakEnglishWord = speakEnglishWord;
   function speakLearnWord(){
     const word = Array.isArray(state.data) ? state.data[state.learnIndex] : null;
     const text = word ? String(word.name || '').trim() : '';
-    if(!text || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
-      const button = $('#btnLearnSpeak');
-      if(button) button.title = 'Speech is not supported in this browser';
-      return;
-    }
+    if(!text) return;
     if(!speakEnglishWord(text)){
       const button = $('#btnLearnSpeak');
-      if(button) button.title = 'No male English voice is installed in this browser or device';
+      if(button) button.title = 'Speech could not be started. Check your internet connection and try again.';
     }
   }
   $('#btnLearnSpeak').addEventListener('click', speakLearnWord);
@@ -4483,7 +4532,7 @@ body:not([data-theme="light"]) .mem-symbol{
   const word=state.words[state.index];if(!word)return;
   if(!window.__speakEnglishWord?.(word.name)){
    feedback.className='pronunciation-feedback bad';
-   feedback.textContent='No male English voice is available on this device.';
+   feedback.textContent='Speech is unavailable. Tap the speaker button to try again.';
   }
  }
  function render(){
@@ -4529,5 +4578,5 @@ body:not([data-theme="light"]) .mem-symbol{
  window.startPronunciationGame=start;
 })();
 </script>
-<script>window.__INLINE_LESSONS = [{"words":[{"name":"North America","meaning":"آمریکا ی شمالی"},{"name":"Continents","meaning":"قاره ها"},{"name":"Europe","meaning":"اروپا"},{"name":"Australia","meaning":"استرالیا"},{"name":"Asia","meaning":"آسیا"},{"name":"China","meaning":"چین"},{"name":"Iran","meaning":"ایران"},{"name":"South america","meaning":"آمیرکا ی جنوبی"},{"name":"Africa","meaning":"آفریقا"},{"name":"Countries","meaning":"کشور ها"},{"name":"German","meaning":"آلمانی"},{"name":"Germany","meaning":"آلمان"},{"name":"Japan","meaning":"ژاپن"},{"name":"Indonesia","meaning":"اندونزی"},{"name":"India","meaning":"هند"},{"name":"Egypt","meaning":"مصر"},{"name":"Italy","meaning":"ایتالیا"},{"name":"Iraq","meaning":"عراق"},{"name":"nationality","meaning":"ملیّت"},{"name":"cousin","meaning":"عمو زاده/خاله زاده"},{"name":"beautiful","meaning":"زیبا/بزرگ"},{"name":"country","meaning":"کشور"},{"name":"pronunciation","meaning":"تلفظ"},{"name":"role play","meaning":"نقش بازی کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"day","meaning":"روز"},{"name":"Gym","meaning":"باشگاه"},{"name":"library","meaning":"کتابخانه"},{"name":"play sports","meaning":"ورزش کردن"},{"name":"visit relatives","meaning":"ملاقات خویشاوندان"},{"name":"relax","meaning":"استراحت"},{"name":"school","meaning":"مدرسه"},{"name":"shopping","meaning":"خرید کردن"},{"name":"study lessons","meaning":"درس خواندن"},{"name":"watch tv","meaning":"تماشای تلوزیون"},{"name":"Week","meaning":"هفته"},{"name":"Saturday","meaning":"شنبه"},{"name":"Sunday","meaning":"یک شنبه"},{"name":"Monday","meaning":"دوشنبه"},{"name":"Tuesday","meaning":"سه شنبه"},{"name":"Wednesday","meaning":"چهار شنبه"},{"name":"Thursday","meaning":"پنج شنبه"},{"name":"Friday","meaning":"جمعه"},{"name":"Night","meaning":"شب"},{"name":"Morning","meaning":"صبح"},{"name":"afternoon","meaning":"بعد از ظهر"},{"name":"evening","meaning":"عصر"},{"name":"midnight","meaning":"نیمه شب"},{"name":"midday","meaning":"ظهر"},{"name":"sunrise","meaning":"طلوع خورشید"},{"name":"sunset","meaning":"غروب خورشید"},{"name":"go to the gym","meaning":"رفتن به باشگاه"},{"name":"go to school","meaning":"رفتن به مدرسه"},{"name":"Weekdays","meaning":"روز های کاری"},{"name":"the Weekend","meaning":"آخر هفته"},{"name":"correct","meaning":"صحیح"},{"name":"activities","meaning":"فعالیت ها"},{"name":"relatives","meaning":"قوم و خویشان"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"cook food","meaning":"غذا پختن"},{"name":"draw","meaning":"نقاشی کشیدن"},{"name":"make a cake","meaning":"کیک پختن"},{"name":"puzzle","meaning":"معما"},{"name":"read","meaning":"خواندن"},{"name":"ride a bicycle","meaning":"دوچرخه سواری"},{"name":"ride a horse","meaning":"اسب سواری"},{"name":"run","meaning":"دویدن"},{"name":"speak","meaning":"صحبت کردن"},{"name":"swim","meaning":"شنا کردن"},{"name":"take photos","meaning":"عکس گرفتن"},{"name":"tea","meaning":"چای"},{"name":"very good","meaning":"خیلی خوب"},{"name":"well","meaning":"خوب"},{"name":"make","meaning":"ساختن"},{"name":"drawing book","meaning":"دفتر نقاشی"},{"name":"work with a computer","meaning":"کارکردن با یک کامپیوتر"},{"name":"playing football","meaning":"فوتبال بازی کردن"},{"name":"recite the Holy Quran","meaning":"تلاوت قرآن کریم"},{"name":"serach the web","meaning":"گشت و گزار در اینترنت"},{"name":"play chess","meaning":"شطرنج بازی کردن"},{"name":"ability","meaning":"توانایی"},{"name":"bicycle","meaning":"دوچرخه"},{"name":"between","meaning":"بین"},{"name":"use","meaning":"استفاده کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"headache","meaning":"سردرد"},{"name":"sore throat","meaning":"سوزش گلو"},{"name":"toothache","meaning":"دندان درد"},{"name":"earache","meaning":"گوش درد"},{"name":"running nose","meaning":"آبریزش بینی"},{"name":"backache","meaning":"کمر درد"},{"name":"sore eyes","meaning":"سوزش چشم"},{"name":"stomachache","meaning":"شکم درد"},{"name":"flu","meaning":"آنفولانزا"},{"name":"pain","meaning":"درد"},{"name":"Health","meaning":"سلامتی"},{"name":"doctor","meaning":"دکتر"}],"rules":[],"config":{"questionCount":10}}];</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(reg=>reg.update()).catch(()=>{}));}</script></body>
+<script>window.__INLINE_LESSONS = [{"words":[{"name":"Continents","meaning":"قاره ها"},{"name":"North America","meaning":"آمریکای شمالی"},{"name":"South America","meaning":"آمیرکای جنوبی"},{"name":"Europe","meaning":"اروپا"},{"name":"Asia","meaning":"آسیا"},{"name":"Africa","meaning":"آفریقا"},{"name":"Australia","meaning":"استرالیا"},{"name":"Countries","meaning":"کشور ها"},{"name":"country","meaning":"کشور"},{"name":"Iran","meaning":"ایران"},{"name":"China","meaning":"چین"},{"name":"Germany","meaning":"آلمان"},{"name":"German","meaning":"آلمانی"},{"name":"Japan","meaning":"ژاپن"},{"name":"Indonesia","meaning":"اندونزی"},{"name":"India","meaning":"هند"},{"name":"Egypt","meaning":"مصر"},{"name":"Italy","meaning":"ایتالیا"},{"name":"Iraq","meaning":"عراق"},{"name":"nationality","meaning":"ملیّت"},{"name":"cousin","meaning":"عمو زاده/خاله زاده"},{"name":"beautiful","meaning":"زیبا"},{"name":"pronunciation","meaning":"تلفظ"},{"name":"role play","meaning":"نقش بازی کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"Week","meaning":"هفته"},{"name":"day","meaning":"روز"},{"name":"Saturday","meaning":"شنبه"},{"name":"Sunday","meaning":"یکشنبه"},{"name":"Monday","meaning":"دوشنبه"},{"name":"Tuesday","meaning":"سه‌شنبه"},{"name":"Wednesday","meaning":"چهارشنبه"},{"name":"Thursday","meaning":"پنجشنبه"},{"name":"Friday","meaning":"جمعه"},{"name":"Weekdays","meaning":"روزهای کاری"},{"name":"the Weekend","meaning":"آخر هفته"},{"name":"Morning","meaning":"صبح"},{"name":"sunrise","meaning":"طلوع خورشید"},{"name":"midday","meaning":"ظهر"},{"name":"afternoon","meaning":"بعدازظهر"},{"name":"evening","meaning":"عصر"},{"name":"sunset","meaning":"غروب خورشید"},{"name":"Night","meaning":"شب"},{"name":"midnight","meaning":"نیمه‌شب"},{"name":"activities","meaning":"فعالیت‌ها"},{"name":"go to school","meaning":"رفتن به مدرسه"},{"name":"school","meaning":"مدرسه"},{"name":"go to the gym","meaning":"رفتن به باشگاه"},{"name":"Gym","meaning":"باشگاه"},{"name":"play sports","meaning":"ورزش کردن"},{"name":"study lessons","meaning":"درس خواندن"},{"name":"library","meaning":"کتابخانه"},{"name":"shopping","meaning":"خرید کردن"},{"name":"visit relatives","meaning":"ملاقات خویشاوندان"},{"name":"relatives","meaning":"خویشاوندان"},{"name":"relax","meaning":"استراحت کردن"},{"name":"watch TV","meaning":"تماشای تلوزیون"},{"name":"correct","meaning":"صحیح"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"ability","meaning":"توانایی"},{"name":"well","meaning":"خوب"},{"name":"very good","meaning":"خیلی خوب"},{"name":"cook food","meaning":"غذا پختن"},{"name":"make","meaning":"ساختن"},{"name":"make a cake","meaning":"کیک پختن"},{"name":"tea","meaning":"چای"},{"name":"draw","meaning":"نقاشی کشیدن"},{"name":"drawing book","meaning":"دفتر نقاشی"},{"name":"take photos","meaning":"عکس گرفتن"},{"name":"read","meaning":"خواندن"},{"name":"puzzle","meaning":"معما"},{"name":"ride a bicycle","meaning":"دوچرخه سواری"},{"name":"bicycle","meaning":"دوچرخه"},{"name":"ride a horse","meaning":"اسب سواری"},{"name":"run","meaning":"دویدن"},{"name":"swim","meaning":"شنا کردن"},{"name":"speak","meaning":"صحبت کردن"},{"name":"playing football","meaning":"فوتبال بازی کردن"},{"name":"play chess","meaning":"شطرنج بازی کردن"},{"name":"recite the Holy Quran","meaning":"تلاوت قرآن کریم"},{"name":"work with a computer","meaning":"کار کردن با کامپیوتر"},{"name":"search the web","meaning":"گشت و گزار در اینترنت"},{"name":"between","meaning":"بین"},{"name":"use","meaning":"استفاده کردن"}],"rules":[],"config":{"questionCount":10}},{"words":[{"name":"Health","meaning":"سلامتی"},{"name":"pain","meaning":"درد"},{"name":"headache","meaning":"سردرد"},{"name":"backache","meaning":"کمر درد"},{"name":"stomachache","meaning":"شکم درد"},{"name":"toothache","meaning":"دندان درد"},{"name":"earache","meaning":"گوش درد"},{"name":"sore throat","meaning":"سوزش گلو"},{"name":"sore eyes","meaning":"سوزش چشم"},{"name":"running nose","meaning":"آبریزش بینی"},{"name":"flu","meaning":"آنفولانزا"},{"name":"doctor","meaning":"دکتر"}],"rules":[],"config":{"questionCount":10}}];</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(reg=>reg.update()).catch(()=>{}));}</script></body>
 </html>
